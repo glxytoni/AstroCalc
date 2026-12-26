@@ -1,4 +1,4 @@
-# AstroCalc Toolkit 0.5.1
+# AstroCalc Toolkit 0.5.2
 
 AstroCalc is a Python desktop app with 14 calculators, a searchable Object Browser and a tabbed dashboard. Open a calculator from the Dashboard or the Tools menu. Selecting an open tool returns to its existing inputs. Closing a tab or restarting discards its inputs.
 
@@ -122,7 +122,7 @@ On Windows the per-user folder is `%LOCALAPPDATA%\AstroCalcToolkit`. On other pl
 
 ### Calling calculations directly
 
-Import functions from their subject modules. The old flat `aclib` module has been retired. From a Python prompt in the project folder, try
+The numerical functions work without Tkinter. Import them from their subject modules. The desktop launcher, tab builders and plots still require Tkinter. Install the scientific dependencies in requirements.txt for the full set of calculations. The old flat `aclib` module has been retired. From a Python prompt in the project folder, try
 
 ```python
 from astrocalc_tools.physics.photons import photon_energy

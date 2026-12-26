@@ -1,18 +1,11 @@
 """Temperature-based stellar classification and the Stellar Spectrum tab."""
 
 import math
-import tkinter as tk
-from tkinter import ttk
 
 from ..core.constants import WIEN_NM_K
 from ..core.formatting import format_number
 from ..core.spectrum import VISIBLE_END_NM, VISIBLE_START_NM, wavelength_region
-from ..ui import theme
-from ..ui.appearance import app_font, bind_split_view
-from ..ui.scrolling import bind_page_scroll, themed_page
-from ..ui.widgets import DetailsButton, FieldError, quantity_field, read_number, wrapping_label
 from .blackbody_color import blackbody_srgb, color_description
-from .spectrum_plot import SpectrumView
 
 
 SPECTRAL_CLASSES = (
@@ -56,6 +49,14 @@ def spectral_class_results(temperature, *, peak_precision=6):
 
 def build_spectral_class_tab(root):
     """Build the temperature input, classification strip and blackbody spectrum."""
+    import tkinter as tk
+    from tkinter import ttk
+    from ..ui import theme
+    from ..ui.appearance import app_font, bind_split_view
+    from ..ui.scrolling import bind_page_scroll, themed_page
+    from ..ui.widgets import DetailsButton, FieldError, quantity_field, read_number, wrapping_label
+    from .spectrum_plot import SpectrumView
+
     for child in root.winfo_children():
         child.destroy()
 

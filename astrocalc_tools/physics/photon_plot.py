@@ -4,7 +4,7 @@ import tkinter as tk
 from decimal import Decimal
 
 from ..core.formatting import format_number, format_si_quantity
-from ..core.spectrum import WAVELENGTH_BANDS_NM
+from ..core.spectrum import BAND_NAMES as NAMES, band_limits_m as limits, interpolate_band as interpolate
 from ..ui import theme
 from ..ui.appearance import app_font, pixels
 from .photons import spectrum_name
@@ -14,27 +14,6 @@ LABELS = ("Gamma", "X-ray", "UV", "Visible", "IR", "Microwave", "Radio")
 COLORS = (("#cbb2ff", "#4a2680"), ("#acbaff", "#080882"), ("#d5a5ff", "#602e88"),
           ("#5500c9", "#3433ff", "#00baff", "#00ffae", "#6eff00", "#f7ff00", "#ff8c00", "#ff2600", "#a50000"),
           ("#ff8673", "#711432"), ("#ecba80", "#654133"), ("#bfca8a", "#425647"))
-NAMES = [name for _, name in WAVELENGTH_BANDS_NM]
-
-
-def limits(index, wavelength):
-    """Finite drawing bounds in metres, extending the open-ended outer bands as needed."""
-    def metres(i):
-        return float(Decimal(str(WAVELENGTH_BANDS_NM[i][0])) / 10**9)
-
-    low = metres(index - 1) if index else min(1e-15, wavelength)
-    high = metres(index) if index < 6 else max(1e4, wavelength)
-    return low, high
-
-
-def interpolate(index, low, high, fraction):
-    if fraction <= 0:
-        return low
-    if fraction >= 1:
-        return high if index == 6 else math.nextafter(high, low)
-    if index == 3:
-        return low + fraction * (high - low)
-    return low * (high / low) ** fraction
 
 
 def gradient(canvas, left, top, right, bottom, colors, steps):

@@ -1,25 +1,33 @@
 """Relativistic kinetic energy and particle mass–energy calculators."""
 
 import math
-import tkinter as tk
-from tkinter import ttk
 
 from ..core.constants import LIGHT_SPEED_M_S
 from ..core.formatting import format_conversion_value, format_number
-from ..ui import theme
-from ..ui.appearance import app_font, bind_split_view, bind_width
-from ..ui.scrolling import bind_page_scroll, themed_page
-from ..ui.widgets import (DetailsButton, FieldError, filled_scale, layout_unit_fields, quantity_field,
-                          read_number, wrapping_label)
 from .kinetic import MASS_KG, SPEED_LIMIT, conversions_for, energy_label, kinetic_energy_results, motion
-from .kinetic_plot import KineticPlot
 # Preserve the original calculator imports for callers of this module.
 from .mass_energy import PARTICLE_MASSES_KG, particle_mass_energy
-from .mass_energy_tab import build_mass_energy_tab
+
+
+def build_mass_energy_tab(root, *, header=None):
+    """Keep the original builder available without loading Tk for numerical imports."""
+    from .mass_energy_tab import build_mass_energy_tab as build
+
+    return build(root, header=header)
 
 
 def build_kinetic_energy_tab(root):
     """Compare relativistic and classical predictions as the speed changes."""
+    import tkinter as tk
+    from tkinter import ttk
+    from ..ui import theme
+    from ..ui.appearance import app_font, bind_split_view, bind_width
+    from ..ui.scrolling import bind_page_scroll, themed_page
+    from ..ui.widgets import (
+        DetailsButton, FieldError, filled_scale, layout_unit_fields, quantity_field, read_number, wrapping_label,
+    )
+    from .kinetic_plot import KineticPlot
+
     for child in root.winfo_children():
         child.destroy()
     viewport, page = themed_page(root)

@@ -1,14 +1,8 @@
 """Annual stellar parallax and its compact distance calculator."""
 
 import math
-import tkinter as tk
-from tkinter import ttk
 
 from ..core.units import LIGHT_YEARS_PER_PARSEC, PARSEC_M
-from ..ui import theme
-from ..ui.appearance import app_font, bind_width, pixels, responsive_grid
-from ..ui.scrolling import bind_page_scroll, themed_page
-from ..ui.widgets import DetailsButton, FieldError, quantity_field, read_number, wrapping_label
 
 
 def parallax_results(parallax_arcsec, *, precision=6):
@@ -33,6 +27,13 @@ def parallax_results(parallax_arcsec, *, precision=6):
 
 
 def build_parallax_tab(root):
+    import tkinter as tk
+    from tkinter import ttk
+    from ..ui import theme
+    from ..ui.appearance import app_font, bind_width, pixels, responsive_grid
+    from ..ui.scrolling import bind_page_scroll, themed_page
+    from ..ui.widgets import DetailsButton, FieldError, quantity_field, read_number, wrapping_label
+
     for child in root.winfo_children():
         child.destroy()
     viewport, page = themed_page(root)

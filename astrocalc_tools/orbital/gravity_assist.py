@@ -14,19 +14,11 @@ as circular at the catalogue semimajor axis.
 """
 
 import math
-import tkinter as tk
-from tkinter import ttk
 
 from ..catalogue.models import EARTH_ID, SUN_ID
 from ..catalogue.objects import OBJECTS_BY_ID
 from ..catalogue.presets import central_bodies, solar_planets
 from ..core.units import AU_KM
-from ..ui.appearance import app_font, bind_width, pixels, responsive_grid
-from ..ui.plots import PlotCamera, bind_plot_resize
-from ..ui.scrolling import bind_page_scroll, themed_page
-from ..ui import theme
-from ..ui.widgets import DetailsButton, FieldError, filled_scale, read_number, wrapping_label
-from .solar_orbit_plot import OrbitComparison, SolarOrbitView, solar_summary
 
 _SUN_MU_KM3_S2 = OBJECTS_BY_ID[SUN_ID].physical.mu_m3_s2 / 1e9
 PLOT_EXTENT = 16.0  # Draw each end this many periapsis radii from the planet.
@@ -122,6 +114,10 @@ def flyby_points(flyby, extent=PLOT_EXTENT, steps=400):
 
 
 def _add_angle_slider(parent, row, angle_var, on_slide):
+    import tkinter as tk
+    from tkinter import ttk
+    from ..ui.widgets import filled_scale
+
     controls = ttk.Frame(parent, style='Astro.Panel.TFrame')
     controls.grid(row=row, column=0, columnspan=2, sticky='ew', pady=(0, 6))
     controls.columnconfigure(1, weight=1)
@@ -154,6 +150,15 @@ def _add_angle_slider(parent, row, angle_var, on_slide):
 
 def build_gravity_assist_tab(root):
     """Compare local and heliocentric trajectories for a single flyby."""
+    import tkinter as tk
+    from tkinter import ttk
+    from ..ui.appearance import app_font, bind_width, pixels, responsive_grid
+    from ..ui.plots import PlotCamera, bind_plot_resize
+    from ..ui.scrolling import bind_page_scroll, themed_page
+    from ..ui import theme
+    from ..ui.widgets import DetailsButton, FieldError, read_number, wrapping_label
+    from .solar_orbit_plot import OrbitComparison, SolarOrbitView, solar_summary
+
     for widget in root.winfo_children():
         widget.destroy()
     viewport, page = themed_page(root)

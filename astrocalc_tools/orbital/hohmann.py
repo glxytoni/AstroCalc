@@ -1,19 +1,11 @@
 """Two-impulse Hohmann transfers between circular orbits and their diagram."""
 
 import math
-import tkinter as tk
-from tkinter import ttk
 
 from ..catalogue.models import EARTH_ID
 from ..catalogue.objects import OBJECTS_BY_ID
 from ..catalogue.presets import central_bodies, preset_groups
 from ..core.formatting import format_duration, format_orbital_speed
-from ..ui import theme
-from ..ui.appearance import app_font, bind_split_view, pixels
-from ..ui.grouped_picker import GroupedPicker
-from ..ui.plots import PlotCamera, bind_plot_resize
-from ..ui.scrolling import bind_page_scroll, themed_page
-from ..ui.widgets import DetailsButton, FieldError, field_label, quantity_field, wrapping_label
 
 
 def calculate_hohmann_transfer(mu, body_radius, start_km, target_km):
@@ -65,6 +57,15 @@ def hohmann_transfer_arc(transfer, steps=400):
 
 def build_hohmann_tab(root):
     """Scrollable Hohmann calculator with a zoomable transfer view."""
+    import tkinter as tk
+    from tkinter import ttk
+    from ..ui import theme
+    from ..ui.appearance import app_font, bind_split_view, pixels
+    from ..ui.grouped_picker import GroupedPicker
+    from ..ui.plots import PlotCamera, bind_plot_resize
+    from ..ui.scrolling import bind_page_scroll, themed_page
+    from ..ui.widgets import DetailsButton, FieldError, field_label, quantity_field, wrapping_label
+
     for widget in root.winfo_children():
         widget.destroy()
 

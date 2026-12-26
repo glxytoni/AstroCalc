@@ -5,7 +5,7 @@ import unittest
 from astrocalc_tools.physics.photons import (
     photon_energy, photon_flux, photon_results, spectrum_name, wavelength_from,
 )
-from astrocalc_tools.physics.photon_plot import NAMES, interpolate, limits
+from astrocalc_tools.core.spectrum import BAND_NAMES, band_limits_m, interpolate_band
 
 
 class PhotonTests(unittest.TestCase):
@@ -27,14 +27,14 @@ class PhotonTests(unittest.TestCase):
 
     def test_boundaries(self):
         for i, boundary in enumerate((1e-11, 1e-8, 400e-9, 700e-9, .001, 1)):
-            self.assertEqual(spectrum_name(math.nextafter(boundary, 0)), NAMES[i])
-            self.assertEqual(spectrum_name(boundary), NAMES[i+1])
-            self.assertEqual(spectrum_name(math.nextafter(boundary, math.inf)), NAMES[i+1])
+            self.assertEqual(spectrum_name(math.nextafter(boundary, 0)), BAND_NAMES[i])
+            self.assertEqual(spectrum_name(boundary), BAND_NAMES[i+1])
+            self.assertEqual(spectrum_name(math.nextafter(boundary, math.inf)), BAND_NAMES[i+1])
 
     def test_markers(self):
-        for i, name in enumerate(NAMES):
+        for i, name in enumerate(BAND_NAMES):
             for t in (0, .1, .5, 1):
-                self.assertEqual(spectrum_name(interpolate(i, *limits(i, 500e-9), t)), name)
+                self.assertEqual(spectrum_name(interpolate_band(i, *band_limits_m(i, 500e-9), t)), name)
 
     def test_invalid(self):
         for value in (0, -1, math.inf, math.nan):

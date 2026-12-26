@@ -1,20 +1,13 @@
 """Planck15 cosmological distances and the redshift diagram."""
 
 import math
-import tkinter as tk
 from functools import lru_cache
-from tkinter import ttk
 
 from astropy.cosmology import Planck15
 from scipy.integrate import quad
 
 from ..core.constants import LIGHT_SPEED_M_S
 from ..core.units import LIGHT_YEAR_M, PARSEC_M
-from ..ui import theme
-from ..ui.appearance import app_font, bind_split_view, bind_width, pixels, responsive_grid
-from ..ui.plots import bind_plot_resize, plot_height
-from ..ui.scrolling import bind_page_scroll, themed_page
-from ..ui.widgets import DetailsButton, FieldError, wrapping_label
 
 
 def redshift_to_proper_distance(z):
@@ -56,6 +49,14 @@ def redshift_results(z):
 
 def build_redshift_tab(root):
     """Scrollable result cards and a linear, observer-centred distance diagram."""
+    import tkinter as tk
+    from tkinter import ttk
+    from ..ui import theme
+    from ..ui.appearance import app_font, bind_split_view, bind_width, pixels, responsive_grid
+    from ..ui.plots import bind_plot_resize, plot_height
+    from ..ui.scrolling import bind_page_scroll, themed_page
+    from ..ui.widgets import DetailsButton, FieldError, wrapping_label
+
     for widget in root.winfo_children():
         widget.destroy()
     meter_style = "Redshift.Horizontal.TProgressbar"

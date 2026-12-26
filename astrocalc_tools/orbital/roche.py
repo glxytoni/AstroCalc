@@ -1,8 +1,6 @@
 """Fluid and rigid Roche limits."""
 
 import math
-import tkinter as tk
-from tkinter import ttk
 import webbrowser
 
 from ..catalogue.models import SATURN_ID
@@ -10,12 +8,6 @@ from ..catalogue.objects import OBJECTS_BY_ID
 from ..catalogue.presets import density_bodies, preset_groups
 from ..catalogue.references import density_reference
 from ..core.constants import EARTH_RADIUS_M
-from ..ui import theme
-from ..ui.appearance import app_font, bind_split_view, bind_width, pixels
-from ..ui.grouped_picker import GroupedPicker
-from ..ui.scrolling import bind_page_scroll, themed_page
-from ..ui.widgets import DetailsButton, FieldError, field_label, quantity_field, read_number, wrapping_label
-from .roche_plot import FLUID_COLOR, RIGID_COLOR, RocheView
 from .roche_presets import MATERIALS
 
 
@@ -35,6 +27,15 @@ def calculate_roche_limits(radius_km, primary_g_cm3, secondary_g_cm3):
 
 def build_roche_tab(root):
     """Build the Roche Limit tool inside its calculator tab."""
+    import tkinter as tk
+    from tkinter import ttk
+    from ..ui import theme
+    from ..ui.appearance import app_font, bind_split_view, bind_width, pixels
+    from ..ui.grouped_picker import GroupedPicker
+    from ..ui.scrolling import bind_page_scroll, themed_page
+    from ..ui.widgets import DetailsButton, FieldError, field_label, quantity_field, read_number, wrapping_label
+    from .roche_plot import FLUID_COLOR, RIGID_COLOR, RocheView
+
     for widget in root.winfo_children():
         widget.destroy()
 

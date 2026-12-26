@@ -1,19 +1,11 @@
 """Two-body orbits, conic trajectories and the orbit visualizer."""
 
 import math
-import tkinter as tk
-from tkinter import ttk
 
 from ..catalogue.models import EARTH_ID
 from ..catalogue.objects import OBJECTS_BY_ID
 from ..catalogue.presets import central_bodies, preset_groups, reference_axes_m
 from ..core.formatting import format_duration, format_orbital_speed
-from ..ui import theme
-from ..ui.appearance import app_font, bind_split_view, bind_width, pixels
-from ..ui.grouped_picker import GroupedPicker
-from ..ui.plots import PlotCamera, bind_plot_resize, plot_height
-from ..ui.scrolling import bind_page_scroll, themed_page
-from ..ui.widgets import DetailsButton, FieldError, field_label, quantity_field, wrapping_label
 
 
 PERI_COLOR = "#48cbe6"
@@ -214,6 +206,15 @@ def draw_orbit_trajectory(canvas, orbit, scale, cx, cy, view_radius=None, *, col
 
 def build_orbit_tab(root):
     """Build the orbit visualizer and its interactive trajectory diagram."""
+    import tkinter as tk
+    from tkinter import ttk
+    from ..ui import theme
+    from ..ui.appearance import app_font, bind_split_view, bind_width, pixels
+    from ..ui.grouped_picker import GroupedPicker
+    from ..ui.plots import PlotCamera, bind_plot_resize, plot_height
+    from ..ui.scrolling import bind_page_scroll, themed_page
+    from ..ui.widgets import DetailsButton, FieldError, field_label, quantity_field, wrapping_label
+
     bodies = central_bodies()
     default_body = OBJECTS_BY_ID[EARTH_ID].preset_name
     axes = {name: reference_axes_m(obj.object_id) for name, obj in bodies.items()}

@@ -1,9 +1,7 @@
 """Stellar irradiance at a chosen distance and the Stellar Constant tab."""
 
 import math
-import tkinter as tk
 from decimal import Decimal
-from tkinter import ttk
 
 from ..catalogue.models import EARTH_ID, SUN_ID
 from ..catalogue.objects import OBJECTS_BY_ID, luminous_objects
@@ -11,12 +9,6 @@ from ..catalogue.presets import preset_groups, solar_planets
 from ..core.constants import SOLAR_LUMINOSITY_W
 from ..core.formatting import format_number, format_si_quantity
 from ..core.units import AU_M, DISTANCE_UNITS_M, LUMINOSITY_UNITS_W
-from ..ui import theme
-from ..ui.appearance import app_font, bind_width, pixels, responsive_grid
-from ..ui.grouped_picker import GroupedPicker
-from ..ui.scrolling import bind_page_scroll, themed_page
-from ..ui.widgets import DetailsButton, FieldError, quantity_field, read_number, wrapping_label
-from .irradiance_plot import IrradiancePlot
 
 
 def stellar_irradiance(luminosity, luminosity_unit, distance, distance_unit):
@@ -58,6 +50,15 @@ def irradiance_details(flux):
 
 def build_stellar_constant_tab(root):
     """Live irradiance comparison at a custom distance or a planet's orbital scale."""
+    import tkinter as tk
+    from tkinter import ttk
+    from ..ui import theme
+    from ..ui.appearance import app_font, bind_width, pixels, responsive_grid
+    from ..ui.grouped_picker import GroupedPicker
+    from ..ui.scrolling import bind_page_scroll, themed_page
+    from ..ui.widgets import DetailsButton, FieldError, quantity_field, read_number, wrapping_label
+    from .irradiance_plot import IrradiancePlot
+
     for child in root.winfo_children():
         child.destroy()
     style = ttk.Style(root)

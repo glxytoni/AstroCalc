@@ -37,7 +37,7 @@ On other platforms use an existing writable temporary directory for `XDG_CONFIG_
 ### Numerical behavior
 
 1. Trace the registration to the builder, calculation, units, formatting and references. Run one known case before editing. Record the input units and the expected value.
-2. Keep physics callable without running a Tk event loop. Name quantities with units when ambiguity is possible. Convert once at the model boundary and keep full precision until display. Review `core/constants.py`, `core/units.py`, `core/formatting.py` and `core/spectrum.py` before adding constants, factors, prefixes or bands.
+2. Keep numerical APIs importable without Tkinter. Load GUI dependencies inside tab builders or in separate UI modules. Name quantities with units when ambiguity is possible. Convert once at the model boundary and keep full precision until display. Review `core/constants.py`, `core/units.py`, `core/formatting.py` and `core/spectrum.py` before adding constants, factors, prefixes or bands.
 3. Validate finite values and physical domains. Distinguish an incomplete edit from an invalid submitted value. Keep the last valid diagram visible during partial edits and make stale results clear. Use the calculator's established update policy. Gravity Assist has explicit submission for text and a live angle slider.
 4. For extreme values, check precision loss, overflow and small nonzero values rounded to zero. Test a boundary and a typical case. A unit change or a round trip between modes must preserve the physical value where the tool promises that behavior.
 
@@ -63,7 +63,7 @@ Use [Parallax](../astrocalc_tools/stellar/parallax.py) for a compact numerical t
 
 ## 4. Verify proportionately
 
-Run the photon regression checks with `python -B -m unittest discover -s tests`. Use focused checks and describe their scope. The following PowerShell block checks four reference values and can run without opening the GUI. A reference change needs a physical explanation.
+Run the numerical tests, including the fresh interpreter check with Tkinter blocked, with `python -B -m unittest discover -s tests`. Use focused checks and describe their scope. The following PowerShell block checks four reference values and can run without opening the GUI. A reference change needs a physical explanation.
 
 ```powershell
 @'
