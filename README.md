@@ -1,152 +1,159 @@
-# 🌌 AstroCalc 0.4.0 — UI 2.0
+# AstroCalc Toolkit
 
-A desktop calculator for astronomy, physics, orbital mechanics, and spaceflight. Explore everything from photon energies to multi-stage rockets through a tabbed Tkinter interface.
+AstroCalc is a Python desktop app with 14 calculators, a searchable Object Browser and a tabbed dashboard. Open a calculator from the Dashboard or the Tools menu. Selecting an open tool returns to its existing inputs. Closing a tab or restarting discards its inputs.
 
-Version **0.4.0** brings the available calculators into **UI 2.0**: consistent input and result sections, readable answers, scrollable layouts, and expandable details.
+## Run on Windows
 
-> Built for education, experimentation, and approximate analysis—not operational mission planning or flight-critical decisions.
+From the project folder in PowerShell, use your existing environment if it already has the dependencies.
 
-## What's new in 0.4.0
+```powershell
+python .\ACmain.py
+```
 
-- A four-category dashboard with calculators opening in reusable tabs.
-- Bold primary results, Calculate/Reset controls, and details or conversion panels where applicable.
-- Closing a calculator selects the next calculator tab, then the previous one, before returning to the dashboard.
-- Zoom, pan, and fit controls for orbit and Hohmann-transfer diagrams.
-- A redshift-distance diagram showing distance today relative to our observable universe.
-- A rebuilt rocket calculator with payload, dynamic stages, engine counts, and estimated-ascent performance.
-- An integrated gravity-assist visualizer with outgoing velocity/direction and Sun-relative speed changes.
-- A Windows executable build with a custom AstroCalc icon.
+For the original AstroCalc environment on this computer, the equivalent command is
 
-## Calculators
+```powershell
+& "$HOME\PycharmProjects\AstroCalc\.venv\Scripts\python.exe" .\ACmain.py
+```
 
-### Physics & Relativity
+### Fresh setup or PyCharm
 
-- **Relativistic Kinetic Energy:** energy from mass and velocity, entered in m/s or as a fraction of light speed.
-- **Mass-Energy Calculator:** particle presets, velocity-to-energy and total-energy-to-velocity modes.
-- **Photon Energy / Spectrum:** photon energy and electromagnetic-spectrum classification from wavelength.
-- **Schwarzschild Radius:** black-hole radius from mass, with multiple output units.
+Extract the ZIP first. Keep `ACmain.py`, `requirements.txt` and the complete `astrocalc_tools` folder together. Images and data tables load relative to the package. Old backups and the original virtual environment can stay behind.
 
-The relativity and mass-energy tools prioritise conversions with magnitudes from 0.001 to below 1000, with a base-unit fallback. **Show all conversions** keeps the full set available.
+Use a Python installation with Tkinter. This build was checked with Python 3.14 on Windows. The following commands create a separate environment and run the app without activating the environment in PowerShell.
 
-### Orbits & Spaceflight
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r .\requirements.txt
+.\.venv\Scripts\python.exe .\ACmain.py
+```
 
-- **Orbit Visualizer:** Earth/Sun two-body trajectories from apoapsis/periapsis or velocity at periapsis; elliptic, parabolic, and hyperbolic cases, reference orbits, and detailed results.
-- **Hohmann Transfer:** departure/arrival burns, total ΔV, transfer time, burn directions, and the highlighted transfer arc.
-- **Roche Limit:** fluid and rigid estimates, using radius in km and densities in g/cm³. Distances are measured from the primary body's centre.
-- **Rocket DeltaV:** sequential multi-stage ΔV, propellant masses, burn times, and thrust-to-weight ratios.
-- **Patched-Conics Gravity Assist:** select a planet, incoming planet-relative v∞, approach angle, closest-approach altitude, and turn direction. View the hyperbolic flyby, outgoing v∞ and angle, and the local Sun-relative speed change.
+In PyCharm, open the folder containing `ACmain.py`, select `.venv\Scripts\python.exe` as the interpreter and run `ACmain.py`. If Tkinter is missing, enable Tcl/Tk in the Python installation. The Redshift Distance module imports Astropy and SciPy when the app starts.
 
-Use the mouse wheel to zoom orbital diagrams, drag to pan, and **Fit orbit** to restore the view.
+## Using the toolkit
 
-Gravity Assist uses the same controls, with **Fit flyby**. Calculate opens a closer view of the extended trajectory; **Fit flyby** zooms out to include both complete drawn branches. Its angle reference is the planet's direction of travel: 0° left, +90° down, positive counter-clockwise. This north-side, top-down view places the Sun in the downward direction, marked by a fixed orientation arrow. The input describes velocity, not the spacecraft's position. Planet-relative v∞ keeps its speed during an unpowered flyby but changes direction; Sun-relative speed can increase or decrease. The tool assumes a circular planetary orbit and does not simulate atmosphere, rings, engine burns, or a complete interplanetary mission. Reset restores the example Earth flyby.
-
-**Show solar orbits** opens a separate solar-system canvas with a yellow Sun, dashed circular planetary orbits, and blue before-flyby and orange after-flyby heliocentric paths. The encounter is placed at 12 o'clock. Use the mouse wheel or **+/−** to zoom, drag to pan, and **Reset view** to recenter. Perihelion and aphelion are shown in AU; escape trajectories have no aphelion. The view updates after recalculation and clears while inputs are being edited.
-
-### Stellar Astronomy
-
-- **Stellar Magnitude:** apparent/absolute magnitude calculations.
-- **Stellar Spectrum:** temperature-based spectral classification and peak wavelength.
-- **Parallax Distance:** distance from stellar parallax.
-
-### Cosmology
-
-- **Hubble Expansion via Redshift:** present-day proper distance, light-travel time, and additional distance conversions using Astropy's `Planck15` cosmology.
-- A flat, observer-centred circle with the Milky Way at its centre and a right-pointing distance arrow, labelled with redshift and light-years.
-- The observable radius is calculated from the same cosmological model, approximately **46.27 billion light-years**.
-
-The circle is a schematic of our observable region, not the physical edge of the entire universe. The arrow's direction is illustrative; distance today is not light-travel time multiplied by light speed.
-
-## Rocket calculator guide
-
-### Masses and staging
-
-1. Enter stages **bottom to top**. Stage 1 burns first.
-2. Enter each stage's **own wet and dry masses**, in tonnes. Exclude payload and all other stages.
-3. Enter payload separately; it remains aboard throughout the calculation.
-4. Use **Add stage** and **Remove** to change the stack.
-
-Wet mass includes propellant; dry mass includes the empty tanks, engines, and structure. Upper-stage mass and payload are added automatically during each burn. Spent dry stage mass is discarded before the next stage fires.
-
-### Engines and conditions
-
-- Thrust is optional: masses and Isp are enough for ideal ΔV. Burn time and TWR require thrust.
-- Supported engine presets fill Isp and total thrust using **1–30 engines per stage**. Isp does not multiply with engine count.
-- F-1, RS-25, and Merlin 1D provide both sea-level and vacuum reference values. J-2 and RL10B-2 provide vacuum values only.
-- Raptor and generic Isp presets remain Isp-only; matching thrust must be entered manually.
-- Editing preset performance switches to **Custom**. Custom thrust is the total stage thrust in kN.
-- Engine mass is **not** added automatically: include it in both wet and dry stage masses.
-
-Each stage has three performance modes:
-
-| Mode | Meaning |
+| Dashboard category | Calculators |
 | --- | --- |
-| Atmosphere | Fixed sea-level thrust and Isp; the initial default for stage 1. |
-| Vacuum | Fixed vacuum thrust and Isp; the initial default for later stages. |
-| Estimated ascent | An adjustable blend between both endpoints, initially 50%. Requires a preset with both references. |
+| Physics & Relativity | Relativistic Kinetic Energy, Mass-Energy Calculator, Photon Energy / Spectrum, Schwarzschild Radius |
+| Orbits & Spaceflight | Hohmann Transfer, Orbit Visualizer, Roche Limit, Rocket DeltaV, Gravity Assist |
+| Stellar Astronomy | Stellar Magnitude, Stellar Spectrum, Parallax Distance, Stellar Constant |
+| Cosmology | Redshift Distance |
 
-Estimated ascent shows sea-level, vacuum, and used values. A 50% blend is a **midpoint assumption**, not a measured ascent average or a percentage of burn time spent in vacuum. Stage 1 liftoff TWR still uses sea-level thrust in this mode.
+**Object Browser** lets you search by name and browse by object type or orbital system. Expand the sources and notes for context on estimated properties.
 
-Results include total and per-stage ΔV, a coloured contribution bar, propellant mass, and available burn-time/TWR figures. All TWR values use Earth standard gravity. The optional Earth-liftoff check applies to stage 1; low upper-stage TWR is not automatically a failure.
+**Relativistic Kinetic Energy** starts at 1 kg and 0.9c. Drag the velocity slider or type a value to compare relativistic and classical kinetic energy. Unit changes preserve the physical value. Precision mode spreads out speeds near light speed. Each eighth of the slider reduces the remaining gap to c by a factor of ten. The chart adapts its horizontal range to the selected speed in this mode. Linear and Log switch the energy axis. Show details includes all conversions.
 
-### Model limits
+**Mass-Energy Calculator** shares one particle between Velocity → Energy and Energy → Velocity. The latter takes total energy, including rest energy. Switch Linear / Log to expand the energy axis. Mass → Energy uses the initial mass and a conversion efficiency. Coal uses 25.8 MJ/kg of bituminous coal ([IPCC, table 1.2](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf)), with the input mass measured as fuel alone. Selecting Coal activates a 0–10⁻⁷% precision range with a live energy-per-kilogram readout. Fission and hydrogen fusion are approximate examples. Annihilation includes both reactants. For larger efficiencies, precision mode fixes a one-percentage-point window around the selected efficiency while dragging. Type Ia equivalents use the same illustrative 1.5 × 10⁴⁴ J per explosion as Relativistic Kinetic Energy.
 
-The rocket model assumes sequential burns with constant performance during each burn. It does **not** simulate trajectory, atmospheric drag, gravity or steering losses, throttle schedules, parallel boosters, crossfeed, or coast time. Estimated ascent remains an idealised approximation—not a launch simulation.
+**Stellar Magnitude — Luminosity mode.** Choose a catalogue star or enter total luminosity in W or L☉, distance in parsecs or light-years, and optionally temperature (blank uses 5,772 K). AstroCalc estimates visual magnitude by integrating a blackbody spectrum through the [Bessell V passband](https://doi.org/10.1086/132749), relative to the Sun at absolute V magnitude +4.83. Real spectra and extinction can change the result. Compare with a fixed sky reference, the nearest listed object in magnitude, a naked-eye threshold or a custom magnitude. The ratio is the star’s visual flux divided by the reference flux. Reset restores the 10,000 L☉ example at 10 pc against Venus.
 
-The other orbital tools also use idealised models: two-body Keplerian motion for the Orbit Visualizer and coplanar circular starting/target orbits for Hohmann transfers. Always follow the units shown beside each input.
+**Stellar Magnitude — Magnitude mode.** Compare the same star at 10 pc and at the entered distance. Changes update after a short pause. Enter or Calculate updates immediately. Reset restores the +4 mag, 100 pc example. Auto meters the brighter star. Dragging Exposure locks that reference, with each additional EV doubling both stars’ linear intensity before display clipping. NumPy renders a simulated star profile. Its glow and colour are illustrative. No extinction correction is applied.
 
-## Run from source
+**Plots.** On Hohmann Transfer, Orbit Visualizer, Gravity Assist and Roche Limit, use the wheel over the plot to zoom around the pointer. Drag to pan and use the Fit button to reframe. Elsewhere the wheel scrolls the page. Gravity Assist updates live when you drag the incoming angle. The angle describes velocity, with 0° along the planet's motion. Fit flyby shows the full drawn path at 50% of the default zoom.
 
-Requirements: Python 3.10 or newer with Tkinter, plus SciPy and Astropy. Tkinter is normally included with the standard Windows Python installer.
+**Gravity Assist.** Switch between **Planet-centred** and **Solar orbits** above the plot. Both use the same flyby. Editing fields keeps the last valid flyby visible and marks the results **Inputs changed**. Dragging the slider updates only the angle immediately, using the other values from the last successful calculation. **Calculate & Draw** or Enter recalculates and reframes the embedded plots.
 
-From the project folder in PowerShell, using a standard Windows Python installation:
+**Pop out solar orbits** or **Pop out planet view** opens the other plot in a resizable window. Use **⇄ Swap views** or select the other view tab to exchange plots. Each plot keeps its zoom and centre. Double-click the detached plot to refit it or press Escape to close it.
 
-```powershell
-py -3 -m venv .venv-exe
-.\.venv-exe\Scripts\python.exe -m pip install scipy astropy
-.\.venv-exe\Scripts\python.exe ACmain.py
+The solar view places the planet above the Sun, travelling left. The cyan trajectory approaches the encounter and the orange trajectory leaves it. Dashed segments extend those orbits. The comparison table gives Sun-relative speeds at the encounter, perihelion and aphelion distances from the Sun, and solar excess speeds for unbound orbits. Reference rings show orbital distances only. The model assumes a circular planetary orbit, an instantaneous change of Sun-relative velocity and two-body motion on either side.
+
+**Fit encounter** frames the planet's orbit. **Fit orbits** includes complete bound orbits and a finite section of escape paths. The selected framing remains fixed while dragging. For a solar escape example, choose Jupiter, 8 km/s, 130°, 1,000 km altitude and Clockwise.
+
+**Stellar Constant.** Choose a source and distance or enter custom values. Planet buttons fill in a reference distance. Try the Sun at 1 AU for roughly 1.36 kW/m². The plot uses logarithmic axes. Show details gives additional units and notations.
+
+### Rocket DeltaV
+
+1. Enter payload once. Each stage's fueled and empty mass includes its own engines and excludes payload, boosters and all other stages. Stage 1 burns first.
+2. Use **Stage preset** on each card or enter your own values. For Saturn V, choose S-IC, S-II, then **+ Add stage** and S-IVB. The menu follows the stage's position in the sequence.
+3. For engines with both sea-level and vacuum data, choose **Conditions → Estimated ascent** to reveal the blend slider. A stage preset with a suggested range also selects the blend and sets its guide marks. The blend is a fixed estimate throughout the burn.
+4. Use **Engine details → Override Isp** to keep a preset's thrust while entering a custom specific impulse. With a custom engine, thrust is the total for the stage. Without thrust, Δv is available but burn time and TWR are unavailable.
+5. On Stage 1, **+ Add strap-on boosters** opens a separate preset picker. Enter per-booster values and set the quantity. Boosters ignite with the core and separate at burnout. The model requires core thrust and assumes the boosters burn out no later than the core.
+6. Select **Calculate Δv** after edits. The segmented bar shows ideal Δv by burn phase. **Initial TWR** uses Earth gravity and the stack mass at the beginning of each phase. For an ascent blend, liftoff uses sea-level core thrust plus any average booster thrust. The core-only row uses the remaining mass after separation. A dash means thrust is unavailable. The Earth liftoff check flags a liftoff ratio below 1 in red.
+
+Open **Show details** for individual burn times and model assumptions. The ideal total excludes gravity, drag and steering losses.
+
+## Online small-body search
+
+In Object Browser, type a name or designation (e.g. Apophis or 1P) and click **Search JPL online** or press Enter. Typing alone searches locally. Online searches send the query to NASA/JPL's Small-Body Database. **Save to catalogue** stores the snapshot in `jpl.sqlite3` beside settings.json. Find saved entries under **Saved · JPL** or under the Sun in **By system**. **Refresh data** updates that saved copy by SPK ID. Built-in data and calculator presets remain unchanged. The retrieval date is separate from the orbital epoch. Only available measurements are shown.
+
+## Settings and saved data
+
+Open **Settings** from the Dashboard or **Tools → Settings…**. Dark is the default. Choose **Light** or **Follow system** to change it. Follow system tracks the Windows app theme and falls back to Dark when unavailable. Preview a UI scale from 75% to 150%, choose default details visibility and select a launch mode. The window can remember its last size, start maximized or use 900 × 700. **Apply** saves changes and updates open tabs. **Restore defaults** previews the defaults until you apply them.
+
+On Windows the per-user folder is `%LOCALAPPDATA%\AstroCalcToolkit`. On other platforms it is `AstroCalcToolkit` under `$XDG_CONFIG_HOME` or `~/.config`.
+
+| File | Contents |
+| --- | --- |
+| `settings.json` | Theme, scale, window preferences and default details visibility |
+| `settings.recent.sqlite3` | The three most recently used calculator titles, with no inputs or results |
+
+**Tools → Restart program** relaunches the current copy using the same interpreter. Copies running under the same user share the saved preferences and recent list.
+
+## Where to make a change
+
+[ACmain.py](ACmain.py) registers tools, builds the menu and manages tab lifetimes. All paths in this table are relative to [astrocalc_tools](astrocalc_tools/).
+
+| Folder | Responsibilities |
+| --- | --- |
+| `core/` | Physical constants, conversions, formatting, wavelength bands and preferences |
+| `ui/` | Dashboard, settings, theme, forms, widgets, scrolling and plot controls |
+| `catalogue/` | Object records, references, preset selection and browser |
+| `physics/` | Relativity, photon properties and Schwarzschild radius |
+| `orbital/` | Orbit and transfer calculations, flybys and Roche limits |
+| `rockets/` | Stage editor, propulsion data, staging and results |
+| `stellar/` | Magnitude, parallax, blackbody colour, spectrum and irradiance |
+| `cosmology/` | Planck15 distances, lookback time and diagram |
+| `assets/` | Dashboard icons, images, CIE observer data and booster presets |
+
+### Adding a calculator
+
+- Put the numerical function and tab builder in the appropriate subject package. Keep units explicit. Register the builder in `ACmain.py` for the dashboard and Tools menu, then add its description in `ui/dashboard.py`.
+- Use `ui/scrolling.py` for the page and wheel routing, `ui/theme.py` for styled sections and `ui/appearance.py` for scaled fonts and responsive layouts. `ui/widgets.py` supplies quantity fields, validation, feedback and expandable details. `ui/forms.py` handles common single-input and conversion layouts.
+- Use `ui/plots.py` for resize callbacks and `PlotCamera` for interactive diagrams. Supply the fitted origin and pixels per unit. Keep plot-specific drawing and scientific scales with the calculator. Exclude an interactive canvas from page scrolling so the wheel zooms only over that canvas.
+
+### Rocket modules
+
+`rockets/calculator.py` coordinates the tab. `stage_editor.py` owns one stage's controls and selection state. `engines.py` contains engine references, `presets.py` holds complete stages and loads `assets/data/srb_presets.csv`, and `blend.py` and `boosters.py` handle their respective controls. The numerical model lives in `staging.py`. `results.py` uses a snapshot of stage settings to render the chart, phase rows and details.
+
+### Calling calculations directly
+
+Import functions from their subject modules. The old flat `aclib` module has been retired. From a Python prompt in the project folder, try
+
+```python
+from astrocalc_tools.physics.photons import photon_energy
+from astrocalc_tools.stellar.irradiance import stellar_irradiance
+
+energy_joules, energy_ev = photon_energy(500e-9)  # wavelength in metres
+flux = stellar_irradiance(1, "L☉", 1, "AU")       # W/m²
+print(round(energy_ev, 2), round(flux))          # 2.48 1361
 ```
 
-If the `py` launcher is unavailable, replace `py -3` with the full path to your standard Python executable. Reusing the same `.venv-exe` folder does not create additional environments.
+### Editing the catalogue
 
-## Build a Windows executable
+Keep each positive numeric object ID permanent. Add luminous sources to `catalogue/stars.py`
+and planets, satellites or small bodies to `catalogue/solar_system.py`. Record types and
+category names live in `catalogue/models.py`. Put source links, notes and photo credits in
+`catalogue/references.py`. The Sun has ID 1. Set a satellite’s `central_object_id` to its
+parent’s ID. `catalogue/objects.py` checks IDs and parent chains when loading the catalogue.
 
-Use a clean environment based on standard Windows Python for packaging. A virtual environment created from Anaconda caused missing Tcl/Tk DLLs in the tested build; it is not the recommended packaging setup.
+### Calculator presets
 
-With the environment above created and `astrocalc.ico` in the project folder:
+`catalogue/presets.py` selects compatible records for each calculator. Supply a mean radius
+and either a measured GM or mass for Orbit Visualizer and Hohmann Transfer.
+The calculators use GM in m³/s² when supplied and fall back to G × mass.
+The reference circles show catalogued planets or moons at their semimajor axes.
+These are ideal two-body models. They do not check whether a real orbit is stable.
 
-```powershell
-.\.venv-exe\Scripts\python.exe -m pip install pyinstaller
-.\.venv-exe\Scripts\python.exe -m PyInstaller --clean --onefile --windowed --name "Astrocalc 0.4.0" --icon "astrocalc.ico" ACmain.py
-```
+Roche Limit uses bulk density for both bodies and also requires the primary's
+radius. Material presets remain in `orbital/roche_presets.py`. Gravity Assist
+uses Sun-orbiting planets with a positive semimajor axis, radius and gravity.
+Stellar Constant uses luminous records and the same solar planetary distances,
+with Earth fixed to its 1 AU reference. For long names, provide a unique
+`short_name` for calculator menus. `color` sets the plot colour.
 
-Output: **`dist\Astrocalc 0.4.0.exe`**
+### Shared conventions
 
-- `aclib.py` and detected dependencies are bundled automatically; recipients do not need Python installed.
-- Close any running copy before rebuilding. Source changes require a new build.
-- Keep `--icon` in future build commands to retain the executable icon.
-- A one-file build can take a little longer to start because dependencies are extracted at launch.
-- Test the packaged calculators before sharing. For startup problems, rebuild without `--windowed` and run from PowerShell to see diagnostic output.
-
-See the [PyInstaller documentation](https://pyinstaller.org/en/stable/usage.html) for additional build options.
-
-## Project structure
-
-```text
-AstroCalc/
-├── ACmain.py      # Launcher, dashboard, menus, and tab management
-├── aclib.py       # Calculations, visualisations, and calculator interfaces
-├── gravity_assist.py  # Shared flyby maths and the integrated calculator
-├── gravity_assist_concept.py  # Optional standalone drawing prototype
-├── astrocalc.ico  # Windows executable icon
-└── README.md
-```
-
-`.venv-exe/`, `build/`, `dist/`, and generated `.spec` files are local environment/build files, not calculator source files.
-
-## Not yet implemented
-
-Menu entries marked **Coming soon** or **WIP** are placeholders, including a separate orbit-analysis tool, stellar-distance estimation, and stellar constants.
-
-## License
-
-No license has been specified yet.
+`core/constants.py` holds the physical constants and `core/units.py` defines the distance
+scale using a Julian year and the astronomical unit. Photon Energy and Stellar Spectrum
+use the same approximate wavelength bands from `core/spectrum.py`. Each band includes
+its lower limit and excludes its upper limit, so 400 nm is visible and 700 nm is infrared.

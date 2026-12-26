@@ -1,0 +1,4 @@
+# Direct dependencies tested on Windows with Python 3.14 and Tkinter.
+astropy==8.0.3
+numpy==2.5.5
+scipy==1.18.1
