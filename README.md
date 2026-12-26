@@ -1,4 +1,4 @@
-# AstroCalc Toolkit
+# AstroCalc Toolkit 0.5.1
 
 AstroCalc is a Python desktop app with 14 calculators, a searchable Object Browser and a tabbed dashboard. Open a calculator from the Dashboard or the Tools menu. Selecting an open tool returns to its existing inputs. Closing a tab or restarting discards its inputs.
 
@@ -44,6 +44,11 @@ In PyCharm, open the folder containing `ACmain.py`, select `.venv\Scripts\python
 **Relativistic Kinetic Energy** starts at 1 kg and 0.9c. Drag the velocity slider or type a value to compare relativistic and classical kinetic energy. Unit changes preserve the physical value. Precision mode spreads out speeds near light speed. Each eighth of the slider reduces the remaining gap to c by a factor of ten. The chart adapts its horizontal range to the selected speed in this mode. Linear and Log switch the energy axis. Show details includes all conversions.
 
 **Mass-Energy Calculator** shares one particle between Velocity → Energy and Energy → Velocity. The latter takes total energy, including rest energy. Switch Linear / Log to expand the energy axis. Mass → Energy uses the initial mass and a conversion efficiency. Coal uses 25.8 MJ/kg of bituminous coal ([IPCC, table 1.2](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf)), with the input mass measured as fuel alone. Selecting Coal activates a 0–10⁻⁷% precision range with a live energy-per-kilogram readout. Fission and hydrogen fusion are approximate examples. Annihilation includes both reactants. For larger efficiencies, precision mode fixes a one-percentage-point window around the selected efficiency while dragging. Type Ia equivalents use the same illustrative 1.5 × 10⁴⁴ J per explosion as Relativistic Kinetic Energy.
+
+**Photon Energy / Spectrum** shares the last calculated wavelength between two modes. Choose units, then press Enter or Calculate to apply edits. Invalid entries leave the last valid result on screen. Expand Conversions and formulas for additional units and equations.
+
+- **Photon properties** accepts vacuum wavelength, frequency or energy. Select a band in the overview or drag the marker for live results. The overview is schematic. The expanded axis is linear for visible light and logarithmic elsewhere. Non-visible colours are illustrative.
+- **Photon flux** assumes a constant monochromatic source. Enter optical power and duration to find the emission rate in photons/s, expected photon count and total emitted energy. The plot selector switches between count over time, flux versus wavelength and flux versus power. At 500 nm, 1 mW for 10 s emits about 2.51706 × 10¹⁶ photons and 10 mJ.
 
 **Stellar Magnitude — Luminosity mode.** Choose a catalogue star or enter total luminosity in W or L☉, distance in parsecs or light-years, and optionally temperature (blank uses 5,772 K). AstroCalc estimates visual magnitude by integrating a blackbody spectrum through the [Bessell V passband](https://doi.org/10.1086/132749), relative to the Sun at absolute V magnitude +4.83. Real spectra and extinction can change the result. Compare with a fixed sky reference, the nearest listed object in magnitude, a naked-eye threshold or a custom magnitude. The ratio is the star’s visual flux divided by the reference flux. Reset restores the 10,000 L☉ example at 10 pc against Venus.
 

@@ -1,12 +1,12 @@
 """Photon energy, momentum, period and spectrum classification."""
 
 import math
+from dataclasses import dataclass
 from decimal import Decimal
 
 from ..core.constants import JOULES_PER_EV, LIGHT_SPEED_M_S, PLANCK_J_S
 from ..core.formatting import format_si_quantity
 from ..core.spectrum import wavelength_region
-from ..ui.forms import build_single_input_form
 
 
 def photon_energy(wavelength):
@@ -18,7 +18,7 @@ def photon_energy(wavelength):
 
 def spectrum_name(wavelength):
     """Translate the photon calculator's metre input to the shared nanometre scale."""
-    return wavelength_region(wavelength * 1e9)
+    return wavelength_region(float(Decimal(str(wavelength)) * 10**9))
 
 
 def photon_results(wavelength):
@@ -59,9 +59,40 @@ def photon_results(wavelength):
     return answers, details
 
 
-def build_photon_tab(root):
-    build_single_input_form(
-        root, "Calculate photon energy, momentum, and wave period from the wavelength in vacuum.",
-        "Wavelength", "m", ("Photon energy", "Photon momentum", "Wave period"), photon_results,
-        "Example: 5e-7 m = 500 nm. Scientific notation is supported.",
-    )
+def positive(value):
+    if not math.isfinite(value) or value <= 0:
+        raise ValueError("Value outside the supported positive range.")
+    return value
+
+
+def wavelength_from(quantity, value):
+    """Convert a positive SI input to vacuum wavelength in metres."""
+    positive(value)
+    if quantity == "Frequency":
+        return positive(LIGHT_SPEED_M_S / value)
+    if quantity == "Energy":
+        return positive(PLANCK_J_S * LIGHT_SPEED_M_S / value)
+    if quantity != "Wavelength":
+        raise ValueError("Unknown photon quantity.")
+    return value
+
+
+@dataclass(frozen=True)
+class Flux:
+    rate: float
+    count: float
+    energy: float
+
+
+def photon_flux(wavelength, power, duration):
+    """Mean emission rate, photon count and radiant energy for constant optical power."""
+    joules, _ = photon_energy(positive(wavelength))
+    positive(power)
+    positive(duration)
+    rate = positive(power / positive(joules))
+    return Flux(rate, positive(rate * duration), positive(power * duration))
+
+
+def build_photon_tab(root, *, header=None):
+    from .photon_tab import PhotonTab
+    return PhotonTab(root, header)

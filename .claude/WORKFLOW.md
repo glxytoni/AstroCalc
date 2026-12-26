@@ -63,7 +63,7 @@ Use [Parallax](../astrocalc_tools/stellar/parallax.py) for a compact numerical t
 
 ## 4. Verify proportionately
 
-This snapshot has no checked-in automated test suite. Use focused checks and describe their scope. The following PowerShell block checks four reference values and can run without opening the GUI. A reference change needs a physical explanation.
+Run the photon regression checks with `python -B -m unittest discover -s tests`. Use focused checks and describe their scope. The following PowerShell block checks four reference values and can run without opening the GUI. A reference change needs a physical explanation.
 
 ```powershell
 @'
@@ -94,4 +94,4 @@ For a single tab, open it from the dashboard, change a value, try an incomplete 
 
 Review the diff, including untracked files. In Git use `git diff --check`, `git diff --stat` and `git diff --cached`. Stage intentional paths only. Keep backups, virtual environments, caches, downloaded objects and private settings out of commits. Update the user guide and relevant Claude notes when behavior or file locations change.
 
-Push only when authorized. Check the target repository and branch first, preserve remote changes and verify the resulting branch tip. Report the commit and any checks skipped. For an interrupted task, leave a short handoff with the approved scope, completed files, outstanding work, last verification and next concrete action.
+The user authorized pushing every completed patch to GitHub. Check the target repository and branch first, preserve remote changes and verify the resulting branch tip. Report the commit and any checks skipped. For an interrupted task, leave a short handoff with the approved scope, completed files, outstanding work, last verification and next concrete action.

@@ -19,18 +19,9 @@ The [application snapshot](https://github.com/glxytoni/AstroCalc/commit/d590457e
 
 ## Suggested next milestone | Complete UI 3.0
 
-Proposed order only. Photon Energy has a direct connection to the existing spectrum scale. Schwarzschild Radius is a compact numerical conversion. Each can ship independently. Agree on a mockup and the update behavior before coding either.
+Photon Energy / Spectrum migrated in 0.5.1 with properties and flux modes. Schwarzschild Radius remains. Agree on a mockup and the update behavior before coding.
 
-### 1. Photon Energy / Spectrum
-
-**User goal.** Enter a wavelength in familiar units and immediately understand its energy and spectral region.
-
-- Start with [photons.py](../astrocalc_tools/physics/photons.py), [the shared spectrum classifier](../astrocalc_tools/core/spectrum.py) and the existing Stellar Spectrum graph. Preserve the `photon_energy` metre input and the details available from `photon_results`.
-- Mock up a compact quantity field with units, prominent energy in eV and J, secondary momentum and period, and a disclosure for frequency, conversions and formulae. A small logarithmic band strip with a wavelength marker is an option if it improves orientation.
-- Decide whether to retain a single wavelength input or add a frequency mode later. Choose an explicit or live update policy. The UI migration can stand alone.
-- Verify 500 nm, 0.5 µm and 5 × 10⁻⁷ m yield about 2.47968 eV. Check just below, at and above 400 nm and 700 nm. Make sure field conversion and band labels agree. Exercise incomplete exponents, zero, negative and extreme inputs. Preserve momentum precision at long wavelengths.
-
-### 2. Schwarzschild Radius
+### Schwarzschild Radius
 
 **User goal.** See the scale of the radius for a mass without manually converting astronomical masses to kilograms.
 

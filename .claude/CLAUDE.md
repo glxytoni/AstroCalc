@@ -29,4 +29,4 @@ Read [the shared handoff](HANDOFF.md) at the start of a work session. After sign
 4. Preserve a compact, readable layout at laptop resolutions. Dark is the default. Support light mode, live scaling, and scrolling. Keep the primary result close to the inputs.
 5. Check a representative calculation and the interactions touched. Use isolated preferences for automated GUI checks. Never commit user settings, JPL caches, virtual environments, backups, logs or credentials.
 
-The current milestone is completing UI 3.0. Photon Energy / Spectrum and Schwarzschild Radius are the two remaining calculator migrations. Confirm the current state in the launcher before planning the next change.
+The current milestone is completing UI 3.0. Schwarzschild Radius is the last remaining calculator migration. Confirm the current state in the launcher before planning the next change.

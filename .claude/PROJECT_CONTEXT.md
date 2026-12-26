@@ -4,7 +4,7 @@
 
 ## Which AstroCalc is this?
 
-This guide describes the [packaged prototype](https://github.com/glxytoni/AstroCalc/commit/d590457ecffd1e42e34668a0bcc99fc4f37e9472) that followed the [0.4.1 launcher](https://github.com/glxytoni/AstroCalc/commit/3f1f117a93d9cd55714108ae0463cc6f5f6c6d8a). The earlier revision used root-level `aclib.py` and `gravity_assist.py`. Their replacements live under `astrocalc_tools/`. Use the old commit for historical comparisons. The prototype has no newly assigned release number. The source snapshot arrived without intermediate Git commits, so a patch count cannot be reconstructed from the import.
+This guide describes the [packaged prototype](https://github.com/glxytoni/AstroCalc/commit/d590457ecffd1e42e34668a0bcc99fc4f37e9472) that followed the [0.4.1 launcher](https://github.com/glxytoni/AstroCalc/commit/3f1f117a93d9cd55714108ae0463cc6f5f6c6d8a). The earlier revision used root-level `aclib.py` and `gravity_assist.py`. Their replacements live under `astrocalc_tools/`. Use the old commit for historical comparisons. The packaged baseline is tagged AC_0.5. The launcher reads its version from astrocalc_tools/__init__.py.
 
 The goal is a single desktop toolkit that lets users change a physical quantity and see how a result or diagram responds. Calculators should remain useful for numerical work even when a visualization would be misleading. Parallax is a good example of an intentionally numerical result.
 
@@ -17,13 +17,13 @@ The goal is a single desktop toolkit that lets users change a physical quantity 
 
 ## Calculator map
 
-Paths below are relative to [astrocalc_tools/](../astrocalc_tools/). There are 14 active calculator tabs in four dashboard categories. Twelve use the newer UI. The older two still receive the global theme.
+Paths below are relative to [astrocalc_tools/](../astrocalc_tools/). There are 14 active calculator tabs in four dashboard categories. Thirteen use UI 3.0. Schwarzschild Radius still receives the global theme.
 
 | Calculator | Read first | Behavior worth preserving |
 | --- | --- | --- |
 | Relativistic Kinetic Energy | `physics/relativity.py`, `kinetic.py`, `kinetic_plot.py` | Compare classical and relativistic kinetic energy. The precision slider resolves speeds approaching c. Linear/Log changes the energy scale. Use the stable formula at small v. |
 | Mass-Energy Calculator | `physics/mass_energy.py`, `mass_energy_tab.py`, `mass_energy_results.py`, `mass_energy_plot.py` | Three modes, shared particle state and a separate conversion state. The original imports remain available from `physics/relativity.py`. |
-| Photon Energy / Spectrum | `physics/photons.py`, `core/spectrum.py` | Vacuum wavelength enters in metres. The shared classifier takes nanometres. Preserve energy, momentum, period, frequency, region and conversions. Older single-input form. |
+| Photon Energy / Spectrum | `physics/photons.py`, `core/spectrum.py` | Vacuum wavelength enters in metres. The shared classifier takes nanometres. Preserve energy, momentum, period, frequency, region and conversions. UI 3.0 uses photon_tab.py and photon_plot.py for properties and constant-power flux. |
 | Schwarzschild Radius | `physics/black_holes.py` | Radius for a non-rotating, uncharged object. The current form takes kg and reports nm, m, km and solar radii. Older conversion form. |
 | Hohmann Transfer | `orbital/hohmann.py` | Ideal transfer between circular orbits. Check both outward and inward transfers and the signs of the burns. |
 | Orbit Visualizer | `orbital/orbits.py` | Orbit geometry and plotted trajectory share the central body. Reference circles indicate catalogue distances. |

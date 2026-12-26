@@ -1,4 +1,4 @@
-"""Launch the AstroCalc Toolkit prototype."""
+"""Launch the AstroCalc Toolkit."""
 
 import subprocess
 import sys
@@ -7,6 +7,7 @@ from functools import partial
 from pathlib import Path
 from tkinter import messagebox, ttk
 
+from astrocalc_tools import __version__
 from astrocalc_tools.catalogue.browser import build_object_browser
 from astrocalc_tools.core.preferences import (
     get_preferences, load_preferences, restore_window, save_preferences, save_window_geometry, set_preferences,
@@ -24,7 +25,7 @@ def build_dashboard(root, *, settings_path=None):
     """Build the tabbed launcher, optionally using an isolated preferences file."""
     preferences = load_preferences(settings_path)
     set_preferences(root, preferences)
-    root.title("AstroCalc Toolkit (prototype)")
+    root.title(f"AstroCalc Toolkit {__version__}")
     root.minsize(760, 580)
     restore_window(root, preferences)
     root.columnconfigure(0, weight=1)
@@ -134,7 +135,7 @@ def build_dashboard(root, *, settings_path=None):
     physics_tools = (
         themed_tool("Relativistic Kinetic Energy", relativity.build_kinetic_energy_tab),
         themed_tool("Mass-Energy Calculator", relativity.build_mass_energy_tab, with_header=True),
-        tool("Photon Energy / Spectrum", photons.build_photon_tab),
+        themed_tool("Photon Energy / Spectrum", photons.build_photon_tab, with_header=True),
         tool("Schwarzschild Radius", black_holes.build_schwarzschild_tab),
     )
     transfer = themed_tool("Hohmann Transfer", hohmann.build_hohmann_tab)
