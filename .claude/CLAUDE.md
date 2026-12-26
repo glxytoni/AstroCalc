@@ -2,6 +2,8 @@
 
 AstroCalc is a Python/Tkinter desktop application for exploring astronomy, relativity and spaceflight. Start in the directory containing `ACmain.py`, `requirements.txt` and `astrocalc_tools/`. Use the checked-out files as the source of truth.
 
+Read [the shared handoff](HANDOFF.md) at the start of a work session. After significant changes, update it in the same change set, including when pausing unfinished work. Record what changed, decisions, checks run, unresolved issues and the next step. Keep it concise, replace stale status, and distinguish confirmed bugs from unverified reports. Leave out secrets and personal paths.
+
 ## Working agreement
 
 - **Discuss code changes briefly and wait for an explicit go-ahead before writing or editing code.** A design question, a request to investigate, a mockup request or praise for a design is a discussion step. “Go ahead” or “do it” authorizes the agreed scope. If that approval is already present, proceed.
