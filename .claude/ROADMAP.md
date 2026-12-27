@@ -17,18 +17,9 @@ The [application snapshot](https://github.com/glxytoni/AstroCalc/commit/d590457e
 | Shared application | Dashboard, recents, themes, scaling, window preferences, restart, scrolling and reusable controls | Review Settings separately if requested |
 | Catalogue | 22 built-in records, type and system browsing, object details, calculator presets and opt-in JPL small-body search with local snapshots | Expand coverage as data becomes available |
 
-## Suggested next milestone | Complete UI 3.0
+## UI 3.0
 
-Photon Energy / Spectrum migrated in 0.5.1 with properties and flux modes. Schwarzschild Radius remains. Agree on a mockup and the update behavior before coding.
-
-### Schwarzschild Radius
-
-**User goal.** See the scale of the radius for a mass without manually converting astronomical masses to kilograms.
-
-- Begin with [black_holes.py](../astrocalc_tools/physics/black_holes.py) and the layout in [Parallax Distance](../astrocalc_tools/stellar/parallax.py). Preserve `schwarzschild_radius_m`, the existing conversions and the non-rotating, uncharged model description.
-- Propose a compact kg / solar mass selector, a primary result with an appropriate unit and expandable conversions. A catalogue mass shortcut could follow. Clearly label it as the theoretical radius corresponding to the chosen mass. Choosing a star or planet does not make it a black hole.
-- The current form enforces a 2.2 × 10⁻⁸ kg minimum. Treat this as a UI constraint. Discuss any change separately. Agree whether a diagram conveys anything beyond the numerical result.
-- Verify one solar mass gives roughly 2.953 km, doubling mass doubles the radius, and switching units preserves the result. Check the existing minimum, a value just below it, nonfinite values and empty edits.
+Photon Energy / Spectrum migrated in 0.5.1. The 0.5.3 Black Hole Calculator replaces Schwarzschild Radius. All 14 calculators now use UI 3.0.
 
 ### Completion criteria
 

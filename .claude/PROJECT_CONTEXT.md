@@ -17,14 +17,14 @@ The goal is a single desktop toolkit that lets users change a physical quantity 
 
 ## Calculator map
 
-Paths below are relative to [astrocalc_tools/](../astrocalc_tools/). There are 14 active calculator tabs in four dashboard categories. Thirteen use UI 3.0. Schwarzschild Radius still receives the global theme.
+Paths below are relative to [astrocalc_tools/](../astrocalc_tools/). There are 14 active calculator tabs in four dashboard categories. All 14 use UI 3.0.
 
 | Calculator | Read first | Behavior worth preserving |
 | --- | --- | --- |
 | Relativistic Kinetic Energy | `physics/relativity.py`, `kinetic.py`, `kinetic_plot.py` | Compare classical and relativistic kinetic energy. The precision slider resolves speeds approaching c. Linear/Log changes the energy scale. Use the stable formula at small v. |
 | Mass-Energy Calculator | `physics/mass_energy.py`, `mass_energy_tab.py`, `mass_energy_results.py`, `mass_energy_plot.py` | Three modes, shared particle state and a separate conversion state. The original imports remain available from `physics/relativity.py`. |
 | Photon Energy / Spectrum | `physics/photons.py`, `core/spectrum.py` | Vacuum wavelength enters in metres. The shared classifier takes nanometres. Preserve energy, momentum, period, frequency, region and conversions. UI 3.0 uses photon_tab.py and photon_plot.py for properties and constant-power flux. |
-| Schwarzschild Radius | `physics/black_holes.py` | Radius for a non-rotating, uncharged object. The current form takes kg and reports nm, m, km and solar radii. Older conversion form. |
+| Black Hole Calculator | `physics/black_holes.py`, `black_hole_tab.py`, `black_hole_plot.py` | Non-rotating, uncharged model. Static geometry and draggable log chart. All four markers adjust mass with fixed tidal inputs. |
 | Hohmann Transfer | `orbital/hohmann.py` | Ideal transfer between circular orbits. Check both outward and inward transfers and the signs of the burns. |
 | Orbit Visualizer | `orbital/orbits.py` | Orbit geometry and plotted trajectory share the central body. Reference circles indicate catalogue distances. |
 | Roche Limit | `orbital/roche.py`, `roche_presets.py`, `roche_plot.py` | Primary radius and density, secondary density from a material, example body or custom value. Preserve the grouped picker. |

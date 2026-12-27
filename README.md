@@ -1,4 +1,4 @@
-# AstroCalc Toolkit 0.5.2
+# AstroCalc Toolkit 0.5.3
 
 AstroCalc is a Python desktop app with 14 calculators, a searchable Object Browser and a tabbed dashboard. Open a calculator from the Dashboard or the Tools menu. Selecting an open tool returns to its existing inputs. Closing a tab or restarting discards its inputs.
 
@@ -34,7 +34,7 @@ In PyCharm, open the folder containing `ACmain.py`, select `.venv\Scripts\python
 
 | Dashboard category | Calculators |
 | --- | --- |
-| Physics & Relativity | Relativistic Kinetic Energy, Mass-Energy Calculator, Photon Energy / Spectrum, Schwarzschild Radius |
+| Physics & Relativity | Relativistic Kinetic Energy, Mass-Energy Calculator, Photon Energy / Spectrum, Black Hole Calculator |
 | Orbits & Spaceflight | Hohmann Transfer, Orbit Visualizer, Roche Limit, Rocket DeltaV, Gravity Assist |
 | Stellar Astronomy | Stellar Magnitude, Stellar Spectrum, Parallax Distance, Stellar Constant |
 | Cosmology | Redshift Distance |
@@ -44,6 +44,11 @@ In PyCharm, open the folder containing `ACmain.py`, select `.venv\Scripts\python
 **Relativistic Kinetic Energy** starts at 1 kg and 0.9c. Drag the velocity slider or type a value to compare relativistic and classical kinetic energy. Unit changes preserve the physical value. Precision mode spreads out speeds near light speed. Each eighth of the slider reduces the remaining gap to c by a factor of ten. The chart adapts its horizontal range to the selected speed in this mode. Linear and Log switch the energy axis. Show details includes all conversions.
 
 **Mass-Energy Calculator** shares one particle between Velocity → Energy and Energy → Velocity. The latter takes total energy, including rest energy. Switch Linear / Log to expand the energy axis. Mass → Energy uses the initial mass and a conversion efficiency. Coal uses 25.8 MJ/kg of bituminous coal ([IPCC, table 1.2](https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/2_Volume2/V2_1_Ch1_Introduction.pdf)), with the input mass measured as fuel alone. Selecting Coal activates a 0–10⁻⁷% precision range with a live energy-per-kilogram readout. Fission and hydrogen fusion are approximate examples. Annihilation includes both reactants. For larger efficiencies, precision mode fixes a one-percentage-point window around the selected efficiency while dragging. Type Ia equivalents use the same illustrative 1.5 × 10⁴⁴ J per explosion as Relativistic Kinetic Energy.
+
+**Black Hole Calculator** models a non-rotating, uncharged black hole. A catalogue preset supplies only its mass. Enter at least 2.2 × 10⁻⁸ kg, then use Calculate or Enter. Large radii show light-seconds, light-minutes, AU, light-days or light-years with a smaller metric equivalent underneath. Mkm, Gkm, Tkm and Pkm mean a million, billion, trillion and quadrillion kilometres respectively. Expand Conversions and formulas for metres. Geometry shows the event horizon, photon sphere and innermost stable circular orbit (ISCO) in the ratio 1 to 1.5 to 3.
+
+- In Log scale, click a marker for details. Drag any marker to change mass. Dragging uses editable scientific notation below 0.001 or at 1,000,000 and above in the selected mass unit. Calculations retain full precision. Hold Shift for 100× finer movement or Ctrl + Shift for 1,000×. Scroll to zoom and double-click to fit the chart again.
+- Expand Tidal forces to add the radius where the approximate radial acceleration difference across a short body reaches a chosen threshold. Dragging the red marker changes mass while keeping the body length and threshold fixed. Doubling the tidal radius requires eight times the mass. Collapse the panel to hide that marker and refit the scale. This is an illustrative estimate, valid when body length is small compared with the radius.
 
 **Photon Energy / Spectrum** shares the last calculated wavelength between two modes. Choose units, then press Enter or Calculate to apply edits. Invalid entries leave the last valid result on screen. Expand Conversions and formulas for additional units and equations.
 

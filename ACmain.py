@@ -136,7 +136,7 @@ def build_dashboard(root, *, settings_path=None):
         themed_tool("Relativistic Kinetic Energy", relativity.build_kinetic_energy_tab),
         themed_tool("Mass-Energy Calculator", relativity.build_mass_energy_tab, with_header=True),
         themed_tool("Photon Energy / Spectrum", photons.build_photon_tab, with_header=True),
-        tool("Schwarzschild Radius", black_holes.build_schwarzschild_tab),
+        themed_tool("Black Hole Calculator", black_holes.build_schwarzschild_tab),
     )
     transfer = themed_tool("Hohmann Transfer", hohmann.build_hohmann_tab)
     orbit = themed_tool("Orbit Visualizer", orbits.build_orbit_tab)

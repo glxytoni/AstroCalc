@@ -20,7 +20,7 @@ from astrocalc_tools.stellar import photometry
 
 suite = unittest.TestSuite(
     unittest.defaultTestLoader.discover("tests", pattern=pattern)
-    for pattern in ("test_calculations.py", "test_photons.py")
+    for pattern in ("test_calculations.py", "test_photons.py", "test_black_holes.py")
 )
 if not suite.countTestCases() or not unittest.TextTestRunner().run(suite).wasSuccessful():
     sys.exit(1)

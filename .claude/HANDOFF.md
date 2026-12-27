@@ -4,24 +4,24 @@ For Claude Code and Codex. Read this first and refresh it after significant chan
 
 ## Current state
 
-- AC_0.5 marks the packaged baseline at a305354. AstroCalc 0.5.2 defers GUI imports in nine calculator modules, preserves direct numerical imports and moves photon marker math to core/spectrum.py. The launcher reads the package version. Run ACmain.py from the repository root.
-- 13 of 14 calculators use UI 3.0. Photon Energy / Spectrum now has Photon properties and Photon flux. Both use the last calculated vacuum wavelength. Text edits commit on Enter or Calculate. Spectrum clicks and drags update live. Non-visible colours are illustrative.
-- Photon flux assumes constant monochromatic power. The three plots show photon count over time and rate versus wavelength or power. The original photon_energy and photon_results interfaces remain available.
+- The user reviewed and approved AstroCalc 0.5.3 (AC_0.5.3). The Black Hole Calculator replaces Schwarzschild Radius, completing UI 3.0 for all 14 calculators.
+- ACmain.py and the dashboard register the renamed tool. The Tk-independent model stays in physics/black_holes.py. The interface and diagram live in black_hole_tab.py and black_hole_plot.py.
+- black_hole_units.py selects light-seconds, light-minutes, AU, light-days and ly. Both views and results pair those with compact metric equivalents. Precise metres remain in expanded conversions.
+- Geometry is static. Log scale opens with tides collapsed. All four markers change mass. Expanding Tidal forces adds the red marker with cubic mass scaling. Body length and acceleration threshold stay fixed. Dragged mass uses editable scientific notation below 0.001 or at and above 1e6, with full precision retained internally. Shift and Ctrl + Shift reduce sensitivity by factors of 100 and 1,000. The last selected marker controls the inspector.
 
 ## Decisions to preserve
 
-- Discuss code changes first and wait for explicit approval. A mockup request ends at the preview. Push each approved patch to GitHub and verify the remote tip.
+- Discuss code changes first and wait for explicit approval. A mockup request ends at the preview. For UI work show the actual UI and wait for explicit push approval. Include review adjustments in the same release. Push other completed patches and verify the remote tip.
 - Keep dark mode as the default. Use shared UI components, support light mode and scaling down to 75%, and keep the main answer visible on a laptop.
 - Gravity Assist retains the last valid plot through text edits. Enter or Calculate & Draw commits the fields. The angle slider previews live. Preserve each plot's camera when swapping the plot-only popout.
 - Catalogue IDs remain stable. Group by type or parent in the browser. Keep user-saved JPL snapshots separate from built-in records.
 
 ## Checks and open issues
 
-- All 76 Python files compiled and all 12 tests passed on Windows with Python 3.14. Run python -B -m unittest discover -s tests. The suite repeats numerical and photon tests in a fresh interpreter with tkinter and _tkinter blocked.
-- Opened all 14 calculators and invoked their Calculate buttons, opened Settings and Object Browser, and reopened the photon tab. Photon checks included both modes, all seven bands, invalid input, plots, dark/light, 75/100/150% and 900 × 700. No known unresolved regression. Cross-platform behavior, online JPL and exhaustive UI coverage remain unverified.
+- Windows Python 3.14 passed all 19 automated tests including Tk-blocked imports. GUI checks exercised all 14 Calculate actions, Settings, Object Browser, reopen, both themes, 75/100/150%, all presets, mass units, validation, zoom and precision drags. Verified all four drags change mass at fixed tidal settings, including Shift and Ctrl + Shift. Recalculating retains unrounded mass. Verified all four inspectors at 900 × 700 and the 50-billion-solar-mass example. Fixed variable plot width during drag and unit rounding below 1 km. No confirmed open regression. Online JPL, cross-platform behaviour and exhaustive input coverage remain unverified.
 
 ## Next step
 
-No further change is approved. If continuing UI 3.0, propose a Schwarzschild Radius mockup.
+UI 3.0 is complete. No further changes have been approved.
 
 [Project context](PROJECT_CONTEXT.md) · [Workflow](WORKFLOW.md) · [Roadmap](ROADMAP.md)

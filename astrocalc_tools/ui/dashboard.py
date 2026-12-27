@@ -20,7 +20,7 @@ DESCRIPTIONS = {
     "Relativistic Kinetic Energy": "Calculate kinetic energy at speeds approaching the speed of light.",
     "Mass-Energy Calculator": "Explore the relationship between particle mass, velocity and energy.",
     "Photon Energy / Spectrum": "Find a photon's energy, momentum and wave period from its wavelength.",
-    "Schwarzschild Radius": "Find the Schwarzschild radius for a given mass.",
+    "Black Hole Calculator": "Compare the Schwarzschild radius, photon sphere, ISCO and tidal forces.",
     "Hohmann Transfer": "Compute the ideal transfer between two circular orbits.",
     "Orbit Visualizer": "Inspect an orbital trajectory and its key parameters.",
     "Roche Limit": "Estimate where tidal forces can disrupt an orbiting body.",
@@ -87,6 +87,8 @@ def recent_history(path, title=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(path, timeout=0.25)) as connection, connection:
         connection.execute("CREATE TABLE IF NOT EXISTS recently_used (title TEXT UNIQUE NOT NULL)")
+        connection.execute("UPDATE OR IGNORE recently_used SET title=? WHERE title=?",
+                           ("Black Hole Calculator", "Schwarzschild Radius"))
         newest = "SELECT title FROM recently_used ORDER BY rowid DESC LIMIT 3"
         if title is not None:
             connection.execute("INSERT OR REPLACE INTO recently_used (title) VALUES (?)", (title,))
